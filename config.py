@@ -5,14 +5,12 @@ from RAUSHAN.data import ALTRON
 
 logging.basicConfig(format='[%(levelname) 5s/%(asctime)s] %(name)s: %(message)s', level=logging.WARNING)
 
-# VALUES REQUIRED FOR XBOTS
 API_ID = "21803165"
 API_HASH = "05e5e695feb30e25bef47484cc006da7"
 CMD_HNDLR = getenv("CMD_HNDLR", default=".")
 HEROKU_APP_NAME = getenv("HEROKU_APP_NAME", None)
 HEROKU_API_KEY = getenv("HEROKU_API_KEY", "cb2147ff-d743-49fc-a18e-6a40aec75e77")
 
-# 10 Tokens list (jo env me set hain wahi uthayega)
 TOKENS = [
     getenv("BOT_TOKEN", default=None),
     getenv("BOT_TOKEN2", default=None),
@@ -26,10 +24,8 @@ TOKENS = [
     getenv("BOT_TOKEN10", default=None),
 ]
 
-# 🔥 YAHAN SE SELECT KARO KAUNSA BOT CHALEGA 🔥
-# 0 = BOT_TOKEN, 1 = BOT_TOKEN2, 2 = BOT_TOKEN3 ... 9 = BOT_TOKEN10
+# 0 = BOT_TOKEN, 1 = BOT_TOKEN2 ... 9 = BOT_TOKEN10
 ACTIVE_BOT = int(getenv("ACTIVE_BOT", default="0"))
-
 BOT_TOKEN = TOKENS[ACTIVE_BOT]
 
 SUDO_USERS = list(map(lambda x: int(x), getenv("SUDO_USERS", default="7663073502").split()))
@@ -38,17 +34,29 @@ for x in ALTRON:
 OWNER_ID = int(getenv("OWNER_ID", default="7663073502"))
 SUDO_USERS.append(OWNER_ID)
 
-# ------------- CLIENTS -------------
-# Sirf 1 main client start hoga
+
+# 🔥 DUMMY CLIENT (jo kuch nahi karega, bas decorator error se bachayega)
+class DummyClient:
+    def on(self, *args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
+    async def run_until_disconnected(self):
+        return
+    def __getattr__(self, name):
+        return lambda *a, **kw: None
+
+
+# Asli client sirf 1
 X1 = TelegramClient('X1', API_ID, API_HASH).start(bot_token=BOT_TOKEN)
 
-# Baaki sab X1 ko point karenge (extra bot nahi chalega, par features kaam karenge)
-X2 = X1
-X3 = X1
-X4 = X1
-X5 = X1
-X6 = X1
-X7 = X1
-X8 = X1
-X9 = X1
-X10 = X1
+# Baaki sab dummy (inka koi event trigger nahi hoga)
+X2 = DummyClient()
+X3 = DummyClient()
+X4 = DummyClient()
+X5 = DummyClient()
+X6 = DummyClient()
+X7 = DummyClient()
+X8 = DummyClient()
+X9 = DummyClient()
+X10 = DummyClient()
